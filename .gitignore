@@ -1,0 +1,15 @@
+# machine-specific settings (templates: env.example.sh, aux/env.example.sh)
+local_env.sh
+# run outputs
+workdir/
+outputs/
+logs/
+# teacher-labelled data, one folder per teacher (built by aux/data_pipeline; see aux/data/README.md)
+aux/data/teacher_labels/
+aux/data/*.parquet
+# prepared RL datasets (rl/scripts/prepare_data.sh)
+rl/data/
+__pycache__/
+*.pyc
+# internal design notes of the judge-data pipeline
+aux/data_pipeline/DESIGN.md

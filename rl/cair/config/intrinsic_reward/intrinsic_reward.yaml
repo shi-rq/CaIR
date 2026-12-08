@@ -1,0 +1,65 @@
+# CaIR's intrinsic reward. Read by cair/trainer.py and cair/intrinsic_reward/intrinsic_reward_worker.py.
+
+defaults:
+
+  # Judge model config (only its path, tokenizer and trust_remote_code are used)
+  - /model@model: hf_model
+
+  # Judge generation config (vLLM; judgements are greedy, at most 2048 tokens)
+  - /rollout@rollout: rollout
+
+  - _self_
+
+# Run the judge at every training step. With beta=0 it still runs, so the intrinsic-reward metrics are logged
+# without changing the reward; false skips it.
+enable: true
+
+# Intrinsic reward intensity: r = r_ex * (1 + beta * r_in) for responses with r_ex > 0
+beta: 1.0
+
+# Which pairs of a prompt's N responses are judged:
+# - "complete": all N(N-1)/2 pairs (used in the paper)
+# - "cycle" (alias "chain"): (0,1), (1,2), ..., (N-1,0); N pairs
+# - "random": each response with num_random_pairs others drawn at random; at most k*N pairs
+# Pairs that are not judged count as missing in the clustering (and in intrinsic_reward/solver_missing_rate).
+cross_verify_mode: complete
+
+# k of the "random" mode
+num_random_pairs: 2
+
+# Judge prompt template with <TASK>, <RESPONSE_1>, <RESPONSE_2> placeholders; null = intrinsic_reward/compare_template.txt
+compare_template_path: null
+
+# If the intrinsic reward of a step fails (e.g. the judge engines do not fit in GPU memory): true stops training;
+# false gives that step 0 intrinsic reward and logs intrinsic_reward/failed=1
+fail_on_error: true
+
+# Physical GPU ids for the judge's vLLM engines (one engine per tensor_model_parallel_size GPUs).
+# null: all GPUs of the node (trainer.n_gpus_per_node). The engines start after the rollout engines went to sleep
+# and exit before the actor update.
+gpu_ids: null
+
+model:
+
+  # Judge model (Hugging Face folder or hub id)
+  path: ???
+
+  # Whether to trust remote code of the judge model
+  trust_remote_code: true
+
+rollout:
+
+  # Inference engine of the judge
+  name: vllm
+
+  # vLLM GPU memory utilization of each judge engine
+  gpu_memory_utilization: 0.8
+
+  # GPUs per judge engine
+  tensor_model_parallel_size: 1
+
+  # Max tokens per judge input + output; must cover the task, both responses and 2048 output tokens
+  max_model_len: 14000
+
+  # Multi-token prediction settings, taken from the judge model config (verl's rollout.yaml takes the policy's)
+  mtp: ${oc.select:intrinsic_reward.model.mtp, null}

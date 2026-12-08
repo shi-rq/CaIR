@@ -1,0 +1,4 @@
+# same env as the auxiliary judge (verl[vllm]==0.9.1, see aux/requirements.txt) ...
+-r ../aux/requirements.txt
+# ... plus the ILP solver of the correlation clustering (pulp 4 changed the LpVariable API)
+pulp>=3.3,<4

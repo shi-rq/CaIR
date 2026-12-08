@@ -1,0 +1,26 @@
+# CaIR training config: verl's ppo_trainer.yaml plus the intrinsic_reward block.
+
+hydra:
+  searchpath:
+    - pkg://verl.trainer.config
+
+defaults:
+
+  # verl's PPO config (v1 trainer, sync mode)
+  - ppo_trainer
+
+  # CaIR's auxiliary judge, clustering and beta
+  - intrinsic_reward@intrinsic_reward: intrinsic_reward
+
+  - _self_
+
+reward:
+
+  # Rule rewards of the paper's datasets (cair/reward_score.py); scripts set the path
+  custom_reward_function:
+
+    # Path to cair/reward_score.py
+    path: null
+
+    # Function name
+    name: compute_score

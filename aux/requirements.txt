@@ -1,0 +1,5 @@
+# verl 0.9.1 with its vLLM extra pins torch 2.11.0, vllm 0.24.0, transformers 5.9.0
+verl[vllm]==0.9.1
+# fast kernels for the Gated DeltaNet (linear attention) layers of Qwen3.5 / Qwen3.8
+flash-linear-attention
+swanlab

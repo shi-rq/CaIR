@@ -1,0 +1,34 @@
+# [TASK]
+<TASK>
+
+# [RESPONSE 1]
+<RESPONSE_1>
+
+# [RESPONSE 2]
+<RESPONSE_2>
+
+---
+
+# Instruction
+
+Based on the information above:
+First, what kind of task is the [TASK] mentioned above?
+Then, explain whether [RESPONSE 1] and [RESPONSE 2] follow the same pattern.
+Finally, output [NO] if they follow different patterns; output [YES] if they follow the same pattern.
+
+Answer in the following format:
+
+[TASK]
+<analyze TASK>
+
+[RESPONSE_1]
+<analyze RESPONSE_1>
+
+[RESPONSE_2]
+<analyze RESPONSE_2>
+
+[Comparison]
+<compare whether RESPONSE_1 and RESPONSE_2 follow the same pattern given the context of the TASK>
+
+[Judgement]
+<[NO] or [YES]>
